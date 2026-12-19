@@ -1,0 +1,17 @@
+[tools]
+go = "latest"
+
+[env]
+port = "8080"
+
+[tasks.dev]
+description = "Run the API server"
+run = "go run ./cmd/api"
+
+[tasks.test]
+description = "Run all the tests"
+run = "go test -v ./..."
+
+[tasks.swagger]
+description = "Generate Swagger documentation"
+run = "swag init -g cmd/api/main.go --parseInternal"

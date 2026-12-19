@@ -1,0 +1,20 @@
+# IDE & OS files
+.idea/
+.vscode/
+.DS_Store
+
+# Go build & test artifacts
+/bin/
+/bookmark-api
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Local environment & overrides
+.env
+.env.*
+mise.local.toml

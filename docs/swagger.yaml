@@ -1,0 +1,126 @@
+basePath: /
+definitions:
+  bookmark.Bookmark:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+      url:
+        type: string
+    type: object
+  httpapi.createBookmarkRequest:
+    properties:
+      tags:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+      url:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: A simple REST API to manage personal bookmarks.
+  title: Personal Bookmark Manager API
+  version: "1.0"
+paths:
+  /bookmarks:
+    get:
+      description: Returns all bookmarks, optionally filtered by tag
+      parameters:
+      - description: Filter by tag
+        in: query
+        name: tag
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/bookmark.Bookmark'
+            type: array
+      summary: List bookmarks
+      tags:
+      - bookmarks
+    post:
+      consumes:
+      - application/json
+      description: Saves a new bookmark with optional tags
+      parameters:
+      - description: Bookmark payload
+        in: body
+        name: bookmark
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi.createBookmarkRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/bookmark.Bookmark'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a bookmark
+      tags:
+      - bookmarks
+  /bookmarks/{id}:
+    delete:
+      parameters:
+      - description: Bookmark ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Delete a bookmark
+      tags:
+      - bookmarks
+    get:
+      parameters:
+      - description: Bookmark ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bookmark.Bookmark'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get a bookmark by ID
+      tags:
+      - bookmarks
+swagger: "2.0"
